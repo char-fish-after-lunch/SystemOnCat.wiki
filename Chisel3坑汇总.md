@@ -4,3 +4,4 @@
 * 试图定义首位为1(即负数)的32位UInt时不能直接用0xffffffff.U(32.W)的形式，大概是因为前半部分会被Scala转成-1. 正确做法是定义成SInt再asUInt.
 * 在定义定宽UInt(width.W)时，如果.W漏写，虽然可以通过语法检查，但会导致chisel认为这是一个UInt常量，后续对其的任何赋值将报错(reassign to Data)。
 * Bundle构造函数中无法传参。因此若想定义多态的Bundle，需要在包含它的Module中做。例见src/main/scala/sysbus/SysBusSlave.scala
+* `log2Up`最小返回1。也就是说`log2Up(1) === 1`
