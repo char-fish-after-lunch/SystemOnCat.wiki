@@ -5,3 +5,4 @@
 * 在定义定宽UInt(width.W)时，如果.W漏写，虽然可以通过语法检查，但会导致chisel认为这是一个UInt常量，后续对其的任何赋值将报错(reassign to Data)。
 * Bundle构造函数中无法传参。因此若想定义多态的Bundle，需要在包含它的Module中做。例见src/main/scala/sysbus/SysBusSlave.scala
 * `log2Up`最小返回1。也就是说`log2Up(1) === 1`
+* Chisel3不允许IO中有空的bundle，这问题有时会威胁到整体框架的优雅性，一种解决方法是在其中加入一个哑信号，给它随便连上
