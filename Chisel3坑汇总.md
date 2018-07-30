@@ -6,3 +6,4 @@
 * Bundle构造函数中无法传参。因此若想定义多态的Bundle，需要在包含它的Module中做。例见src/main/scala/sysbus/SysBusSlave.scala
 * `log2Up`最小返回1。也就是说`log2Up(1) === 1`
 * Chisel3不允许IO中有空的bundle，这问题有时会威胁到整体框架的优雅性，一种解决方法是在其中加入一个哑信号，给它随便连上
+* chisel对于长度检查非常宽松，这意味着你可以在长度不等的信号间赋值，但同时也要注意如果某一个Wire/Reg定义时写错或漏写宽度，可能会导致信号经过它之后被截取而丢失。
